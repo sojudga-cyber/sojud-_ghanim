@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   
+    <link rel="stylesheet" href="styles.css" />
+  <title>Contact Us | Chocolate</title>
+
+  <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+   <header>
+    <nav class="navbar">
+       <a href="#" class="logo">
+           <span> CHOCOLATE </span>
+              <img  src="lo.png" alt="Logo">
+       </a>
+  <button class="menu-toggle" id="menu-toggle">
+    ☰
+  </button>
+        <ul class="nav-links">
+           <li><a href="index.html#heroco">Home</a></li>
+<li><a href="index.html#menu-section">Products</a></li>
+<li><a href="index.html#about">About</a></li>
+<li><a href="index.html#reviews-section">Reviews</a></li>
+<li><a href="contact.html">Contact</a></li>
+
+          
+        </ul>
+        <div class="nav-icons">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <i class="fa-solid fa-user"></i>
+  <i class="fa-solid fa-bag-shopping"></i>
+</div>
+    </nav>
+</header>
+
+  <!-- CONTACT + CRUD -->
+  <main class="contact-wrapper">
+    <div class="contact-card">
+
+      <h2>Contact Us</h2>
+
+      <!-- FORM -->
+      <input type="text" id="name" placeholder="Your Name">
+      <input type="email" id="email" placeholder="Your Email">
+      <textarea id="message" placeholder="Your Message"></textarea>
+
+      <button id="submitBtn" onclick="saveMessage()"> Add</button>
+
+      <!-- SEARCH -->
+      <input
+        type="text"
+        id="search"
+        placeholder="🔍 Search by name or email"
+        oninput="renderMessages()"
+      >
+
+      <!-- LIST -->
+      <div class="messages" id="messages"></div>
+
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+<footer>
+© 2025 Chocolate Project | All Rights Reserved
+</footer>
+
+  <script src="contact.js"></script>
+</body>
+</html>

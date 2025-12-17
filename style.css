@@ -1,0 +1,1038 @@
+/* نخفي أي مساحة تسبب Scroll */
+body, html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* شريط التنقل ثابت */
+.navbar {
+    width: 100%;
+    padding: 1.2% 4%;
+    background: linear-gradient(to bottom, #8b5e2f, #5a3a1d);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+/* اللوجو */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.3vw;
+    font-size: 2vw;
+    font-weight: bold;
+    color: #f3d3b3;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 2.5vw;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  font-size: 6vw;   /* حجم مناسب للهاتف */
+  color: #fff;      /* لون الأيقونة */
+  cursor: pointer;
+  display: none;    /* يظهر فقط في الموبايل */
+}
+
+
+/* روابط القائمة */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 3vw;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    font-size: 1.3vw;
+    color: #fff;
+    font-weight: 500;
+    position: relative;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover {
+    color: #f3d3b3;
+}
+
+/* خط تحت الرابط عند الوقوف */
+.nav-links li a::after {
+    content: "";
+    position: absolute;
+    bottom: -0.3vw;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #f3d3b3;
+    transition: width 0.3s ease;
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}
+
+/* أيقونات */
+.nav-icons {
+  display: flex;
+  gap: 2vw;
+  align-items: center;
+}
+
+.nav-icons i {
+  font-size: 1.6vw;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.nav-icons i:hover {
+  color: #f3d3b3;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-image: url('sec_3.jpg');
+  background-size: contain;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+  padding: 2vw;
+  max-width: 800px;
+}
+
+.hero-content h1 {
+  font-size: 3vw;
+  margin-bottom: 1vw;
+  color: #f3d3b3;
+}
+
+.hero-content p {
+  font-size: 1.4vw;
+  line-height: 1.6;
+  margin-bottom: 2vw;
+}
+
+/* زر جديد */
+.order-btn {
+  display: inline-block;
+  padding: 1vw 2.5vw;
+  background: linear-gradient(135deg, #d4a373, #8b5e2f);
+  color: #fff;
+  font-size: 1.3vw;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 50px;
+  box-shadow: 0 0.8vw 1.5vw rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.order-btn::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: rgba(255,255,255,0.2);
+  transition: left 0.4s ease;
+}
+
+.order-btn:hover::before {
+  left: 0;
+}
+
+.order-btn:hover {
+  background: linear-gradient(135deg, #a06a3e, #5a3a1d);
+  transform: translateY(-4px);
+}
+
+.products-title {
+    font-size: 2.5vw;
+    color: #3a2419;
+    font-weight: bold;
+    text-align: center;
+    margin: 0 0 2vw 0;
+    padding: 1.5vw 0;
+    text-transform: uppercase;
+    letter-spacing: 0.15vw;
+    width: 100%;
+}
+
+/* Tabs */
+.choco-tabs {
+  text-align: center;
+  padding: 6vw 8vw;
+  background: linear-gradient(to right, #f0d8c2 0%, #d2b08a 50%, #a47442 100%);
+}
+
+/* استبدال Radio بـ Links */
+.tab-link {
+  font-size: 1.6vw;
+  font-weight: 600;
+  color: #3a2419;
+  cursor: pointer;
+  margin: 0 2vw;
+  position: relative;
+  padding-bottom: 0.4vw;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.tab-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.2vw;
+  width: 0%;
+  height: 3px;
+  background-color: #a07448;
+  transition: width 0.3s ease;
+  border-radius: 50px;
+}
+
+.tab-link:hover {
+  color: #5c3a28;
+  transform: translateY(-2px);
+}.tab-link.active {
+  color: #2a170f;
+  transform: translateY(-2px);
+}
+
+.tab-link.active::after {
+  width: 100%;
+}
+
+/* محتوى التاب */
+.choco-content {
+  display: none;
+  margin-top: 3vw;
+}
+
+.choco-content.active {
+  display: block;
+}
+
+/* Cards */
+.choco-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2vw;
+  justify-content: center;
+}
+
+.choco-card {
+  position: relative;
+  width: 28%;
+  height: 22vw;
+  border-radius: 1vw;
+  overflow: hidden;
+  box-shadow: 0 0.5vw 1vw rgba(0,0,0,0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.choco-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 1vw 2vw rgba(0,0,0,0.35);
+}
+
+.choco-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.choco-card .info {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background-color:rgba(211, 246, 194, 0.85);
+  color: #4b2e1f;
+  text-align: center;
+  padding: 1.5vw;
+  opacity: 0;
+  transition: 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.choco-card:hover .info {
+  opacity: 1;
+}
+
+.info h3 {
+  font-size: 1.4vw;
+  margin-bottom: 0.5vw;
+  transition: color 0.3s;
+}
+
+.info p {
+  font-size: 1.1vw;
+  margin-bottom: 0.5vw;
+}
+
+.info span {
+  font-size: 1.2vw;
+  font-weight: bold;
+  color: #8b5e2f;
+}
+
+.buy-btn {
+  margin-top: 1vw;
+  display: inline-block;
+  padding: 0.6vw 1.5vw;
+  background: linear-gradient(135deg, #d4a373, #8b5e2f);
+  color: #fff;
+  font-size: 1vw;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 30px;
+  box-shadow: 0 0.5vw 1vw rgba(0,0,0,0.25);
+  transition: all 0.3s ease;
+}
+
+.buy-btn:hover {
+  background: linear-gradient(135deg, #a06a3e, #5a3a1d);
+  transform: translateY(-3px);
+}
+
+.choco-card:hover .info h3 {
+  color: #a06a3e;
+}
+
+/* About Section */
+.about-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6vw 8vw;
+  background: linear-gradient(to right, #f0d8c2 0%, #d2b08a 50%, #a47442 100%);
+  gap: 4vw;
+}
+
+.about-text {
+  flex: 1;
+  color: #2a170f;
+}
+
+.about-text h2 {
+  font-size: 3vw;
+  color: #8b5e2f;
+  margin-bottom: 1.5vw;
+  text-transform: uppercase;
+  letter-spacing: 0.1vw;
+}
+
+.about-text p {
+  font-size: 1.6vw;
+  line-height: 2;
+  margin-bottom: 2vw;
+}
+
+.about-btn {
+  display: inline-block;
+  padding: 1vw 2.5vw;
+  background: linear-gradient(135deg, #d4a373, #8b5e2f);
+  color: #fff;
+  font-size: 1.2vw;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 30px;
+  box-shadow: 0 0.5vw 1vw rgba(0,0,0,0.25);
+  transition: all 0.3s ease;
+}
+
+.about-btn:hover {
+  background: linear-gradient(135deg, #a06a3e, #5a3a1d);
+  transform: translateY(-3px) scale(1.05);
+}
+
+.about-img {
+  position: relative;
+  flex: 1.2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* الصورة الأساسية */
+.about-img .main-img {
+  max-height: 70vh;
+  border-radius: 1vw;
+  object-fit: contain;
+  box-shadow: 0 1.5vw 2.5vw rgba(0,0,0,0.35);
+  position: relative;
+  z-index: 2;
+}
+
+/* صورة الشادو */
+.about-img .shadow-img {
+  position: absolute;
+  right: -4vw;
+  top: 3vw;
+  max-height: 70vh;
+  opacity: 0.35;
+  filter: blur(2px);
+  border-radius: 1vw;
+  z-index: 1;
+  box-shadow: 0 2vw 3vw rgba(0,0,0,0.45);
+}
+
+.about-img:hover .shadow-img {
+  right: -5vw;
+  opacity: 0.45;
+}
+
+.about-img:hover .main-img {
+  transform: scale(1.05);
+}
+
+/* Reviews Section */
+.reviews-section {
+    padding: 6vw 8vw;
+    text-align: center;
+    background: linear-gradient(to right, #f0d8c2 0%, #d2b08a 50%, #a47442 100%);
+}
+
+.reviews-title {
+    font-size: 2.5vw;
+    color: #3a2419;
+    margin-bottom: 3vw;
+    text-transform: uppercase;
+    letter-spacing: 0.1vw;
+}
+
+/* صف البطاقات: ثلاث بطاقات في صف واحد */
+.reviews-row {
+    display: flex;
+    justify-content: center;
+    gap: 2vw;
+    align-items: stretch;
+    flex-wrap: nowrap;
+}/* بطاقة مراجعة */
+.review-card {
+    background: #fff;
+    border-radius: 1vw;
+    padding: 2vw;
+    flex: 1 1 0;
+    max-width: 30%;
+    box-shadow: 0 0.5vw 1vw rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: center;
+}
+
+.review-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 1vw 2vw rgba(0,0,0,0.25);
+}
+
+/* صورة الزبون */
+.review-img {
+    width: 10vw;
+    height: 10vw;
+    margin-bottom: 1vw;
+    border-radius: 50%;
+    border: 4px solid #7A4B1E;
+    overflow: hidden;
+}
+
+.review-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* اسم الزبون */
+.review-card h4 {
+    font-size: 1.2vw;
+    color: #8b5e2f;
+    margin-bottom: 0.5vw;
+}
+
+/* التقييم بالنجوم */
+.review-card .stars {
+    font-size: 1.3vw;
+    color: #f2c94c;
+    margin-bottom: 0.8vw;
+}
+
+/* نص المراجعة */
+.review-card p {
+    font-size: 1.1vw;
+    color: #3a2419;
+    line-height: 1.5;
+    flex-grow: 1;
+}
+
+/* Footer */
+.footer {
+    background: #3a2419;
+    color: #fff;
+    padding: 6vw 8vw 3vw 8vw;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3vw;
+    justify-content: space-between;
+    margin-bottom: 3vw;
+}
+
+/* أقسام الفوتر */
+.footer-about,
+.footer-links,
+.footer-social,
+.footer-newsletter {
+    flex: 1 1 20%;
+    min-width: 220px;
+}
+
+/* عنوان كل قسم */
+.footer h3, .footer h4 {
+    color: #f3c087;
+    margin-bottom: 1.2vw;
+}
+
+.footer p {
+    font-size: 1vw;
+    line-height: 1.6;
+}
+
+/* روابط الفوتر */
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links ul li {
+    margin-bottom: 0.8vw;
+}
+
+.footer-links ul li a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links ul li a:hover {
+    color: #f3c087;
+}
+
+/* أيقونات التواصل */
+.footer-social .social-icons a {
+    display: inline-block;
+    width: 2.5vw;
+    height: 2.5vw;
+    line-height: 2.5vw;
+    text-align: center;
+    margin-right: 1vw;
+    color: #fff;
+    background: #5a3a1d;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.footer-social .social-icons a:hover {
+    background: #f3c087;
+    color: #3a2419;
+}
+
+
+
+/* أسفل الفوتر */
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 1.5vw;
+    font-size: 0.9vw;
+    color: #ccc;
+}
+
+/* =========================================== */
+/* MEDIA QUERIES FOR RESPONSIVE DESIGN */
+/* =========================================== */
+
+
+/* للهواتف المحمولة (عرض أقل من 768px) */
+@media screen and (max-width: 768px) {
+    /* إظهار زر القائمة */
+    .menu-toggle {
+    display: block;
+  }
+  
+  
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: -100%;
+    width: 100%;
+    height: auto;
+    max-height: 0;
+    background: linear-gradient(to bottom, #8b5e2f, #5a3a1d);
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0;
+    gap: 0;
+    transition: all 0.3s ease;
+    z-index: 999;
+    overflow: hidden;
+  }
+  
+  .nav-links.active {
+    left: 0;
+    max-height: 65.1vw;
+    padding-top: 2.6vw;
+    padding-bottom: 2.6vw;
+    gap: 2.6vw;
+  }
+  
+  .nav-links li {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .nav-links li a {
+    display: inline-block;
+    font-size: 2.34vw;
+    padding: 1.3vw 0;
+    transition: all 0.3s ease;
+  }
+  
+  /* تأثير hover يكون بطول الكلمة فقط */
+  .nav-links li a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 0.5vw;
+    width: auto;
+    display: inline-block;
+    text-align: center;
+    margin: 0 auto;
+  }
+  
+  /* الأيقونات */
+  .nav-icons i {
+    font-size: 4.5vw;
+  }
+  
+  .navbar {
+    padding: 1.3vw 5%;
+    position: fixed;
+    
+  }
+  
+  .contact-wrapper {
+    margin-top: 9.1vw;
+    padding: 1.95vw;
+  }
+  
+  .contact-info, .contact-form {
+    padding: 2.6vw;
+  }
+  
+  .contact-social a {
+    width: 4.55vw;
+    height: 4.55vw;
+  }
+  .logo {
+    font-size: 6vw;   /* يكبر النص */
+    gap: 2vw;         /* مسافة أكبر بين الصورة والاسم */
+  }
+
+  .logo img {
+    width: 8vw;       /* يكبر اللوجو */
+  }
+
+    
+    /* تعديلات الهيرو */
+    .hero {
+        height: 70vh;
+        background-size: cover;
+    }
+    
+    .hero-content h1 {
+        font-size: 6vw;
+    }
+    
+    .hero-content p {
+        font-size: 3.5vw;
+        margin-bottom: 4vw;
+    }
+    
+    .order-btn {
+        font-size: 3.5vw;
+        padding: 2.5vw 6vw;
+        border-radius: 30px;
+    }
+    
+    /* تعديلات التبويبات */
+    .choco-tabs {
+        padding: 8vw 4vw;
+    }
+    
+    .products-title {
+        font-size: 5.5vw;
+        margin-bottom: 5vw;
+    }
+    
+    .tab-link {
+        font-size: 3.8vw;
+        margin: 0 3vw;
+        padding-bottom: 1vw;
+    }
+    
+    .choco-card {
+        width: 90%;
+        height: 60vw;
+        margin-bottom: 4vw;
+    }
+    
+    .info h3 {
+        font-size: 4vw;
+    }
+    
+    .info p {
+        font-size: 3.2vw;
+    }
+    
+    .info span {
+        font-size: 3.5vw;
+    }
+    
+    .buy-btn {
+        font-size: 3vw;
+        padding: 1.5vw 4vw;
+        border-radius: 30px;
+    }
+    
+    
+    /* ===== ABOUT SECTION REORDER ===== */
+    /* إعادة ترتيب قسم about: صورة ثم نص */
+    .about-section {
+        flex-direction: column;
+        padding: 8vw 4vw;
+        gap: 6vw;
+    }
+    
+    .about-img {
+        order: 1; /* الصورة أولاً */
+        width: 100%;
+    }
+    
+    .about-text {
+        order: 2; /* النص ثانياً */
+        text-align: center;
+    }
+    
+    .about-img .main-img {
+       
+        max-height: 45vh;
+        margin: 0 auto;
+        display: block;
+    }
+    
+    /* الحفاظ على الشادو كما في الكود الأصلي مع تعديلات طفيفة للهواتف */
+    .about-img .shadow-img {
+        position: absolute;
+        right: -8vw;
+        top: 3vw;
+        width: 85%;
+        max-height: 45vh;
+        opacity: 0.35;
+        filter: blur(2px);
+        border-radius: 1vw;
+        z-index: 1;
+        box-shadow: 0 2vw 3vw rgba(0,0,0,0.45);
+    }
+    
+    .about-text h2 {
+        font-size: 6vw;
+        margin-top: 4vw;
+    }
+    
+    .about-text p {
+        font-size: 3.8vw;
+        line-height: 1.8;
+    }
+    
+    .about-btn {
+        font-size: 3.5vw;
+        padding: 2.5vw 6vw;
+        border-radius: 30px;
+    }
+    
+    /* تعديلات قسم المراجعات */
+    .reviews-section {padding: 8vw 4vw;
+    }
+    
+    .reviews-title {
+        font-size: 5.5vw;
+        margin-bottom: 6vw;
+    }
+    
+    .reviews-row {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .review-card {
+        max-width: 90%;
+        width: 90%;
+        margin-bottom: 6vw;
+        padding: 5vw;
+    }
+    
+    .review-img {
+        width: 25vw;
+        height: 25vw;
+    }
+    
+    .review-card h4 {
+        font-size: 4vw;
+    }
+    
+    .review-card .stars {
+        font-size: 4vw;
+    }
+    
+    .review-card p {
+        font-size: 3.5vw;
+    }
+    
+    /* تعديلات الفوتر */
+    .footer {
+        padding: 8vw 4vw 4vw 4vw;
+    }
+    
+    .footer-container {
+        flex-direction: column;
+        gap: 6vw;
+    }
+    
+    .footer p {
+        font-size: 3.5vw;
+    }
+    
+    .footer h3, .footer h4 {
+        font-size: 4.5vw;
+    }
+    
+    .footer-social .social-icons a {
+        width: 8vw;
+        height: 8vw;
+        line-height: 8vw;
+        font-size: 4vw;
+    }
+    
+    .footer-newsletter form {
+        flex-direction: column;
+        gap: 2vw;
+    }
+    
+    .footer-newsletter input[type="email"] {
+        padding: 2vw 3vw;
+        font-size: 3.5vw;
+    }
+    
+    .footer-newsletter button {
+        padding: 2vw 3vw;
+        font-size: 3.5vw;
+    }
+    
+    .footer-bottom {
+        font-size: 3vw;
+        padding-top: 4vw;
+    }
+}
+
+/* للهواتف الصغيرة جداً (عرض أقل من 480px) */
+@media screen and (max-width: 480px) {
+
+  .navbar {
+    padding: 1.3vw 5%;
+    position: fixed;
+    
+  }
+
+  
+  .logo {
+    font-size: 4vw;   /* يكبر النص */
+    gap: 2vw;         /* مسافة أكبر بين الصورة والاسم */
+  }
+
+  .logo img {
+    width: 8vw;       /* يكبر اللوجو */
+  }
+
+  .nav-links li a {
+    font-size: 4.5vw; /* الروابط تكون أوضح */
+  }
+
+  .nav-icons i {
+    font-size: 6vw;   /* الأيقونات تكبر */
+  }
+  .menu-toggle {
+    display: block;
+  }
+  
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: linear-gradient(to bottom, #8b5e2f, #5a3a1d);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 4vw 0;
+    gap: 4vw;
+  }
+  
+  .nav-links.active {
+    display: flex;
+  }
+  
+  .nav-links li a {
+    font-size: 4vw;
+    padding: 2vw 0;
+  }
+  
+  
+  .contact-wrapper {
+    margin-top: 9.1vw;
+    padding: 1.95vw;
+  }
+  
+  .contact-info, .contact-form {
+    padding: 2.6vw;
+  }
+  
+  .contact-social a {
+    width: 4.55vw;
+    height: 4.55vw;
+  }
+  .logo {
+    font-size: 6vw;   /* يكبر النص */
+    gap: 2vw;         /* مسافة أكبر بين الصورة والاسم */
+  }
+
+  .logo img {
+    width: 8vw;       /* يكبر اللوجو */
+  }
+    .hero-content h1 {
+        font-size: 7vw;
+    }
+    
+    .hero-content p {
+        font-size: 4vw;
+    }
+    
+    .order-btn {
+        font-size: 4vw;
+        padding: 3vw 7vw;
+    }
+    
+    .choco-card {
+        width: 95%;
+        height: 70vw;
+    }
+    
+    .products-title {
+        font-size: 6.5vw;
+    }
+    
+    .tab-link {
+        font-size: 4.5vw;
+        margin: 0 2vw;
+    }
+    
+    /* About Section تعديلات إضافية */
+    .about-img .main-img {
+        max-height: 40vh;
+       
+    }
+    
+    /* الحفاظ على إعدادات الشادو الأصلية مع تعديلات طفيفة */
+    .about-img .shadow-img {
+        right: -10vw;
+        top: 3vw;
+       
+        max-height: 40vh;
+        opacity: 0.35;
+        filter: blur(2px);
+    }
+    
+    .about-text h2 {
+        font-size: 7vw;
+        margin-top: 5vw;
+    }
+    
+    .about-text p {
+        font-size: 4.2vw;
+        line-height: 1.7;
+    }
+    
+    .about-btn {
+        font-size: 4vw;
+        padding: 3vw 7vw;
+    }
+    
+    .reviews-title {
+        font-size: 6.5vw;
+    }
+}
+
+/* للتأكد من عدم ظهور شريط التمرير الأفقي */
+@media screen and (max-width: 400px) {
+    body, html {
+        overflow-x: hidden;
+        width: 100%;
+    }
+    
+    .navbar {
+        padding: 4vw 5vw;
+    }
+}
+
